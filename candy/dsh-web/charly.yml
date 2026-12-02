@@ -55,7 +55,7 @@ dsh-web:
             web UI answers on 127.0.0.1:3080.
         require:
             - dsh
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
+            - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
         package:
             # socat: the loopback->eth0 forwarder.
             # libatomic: pnpm's managed package-manager runtime is a prebuilt
