@@ -107,8 +107,7 @@ it, asserts the live model answered, and reads durable transcript evidence.
 - `candy/dsh-web/` — the web candy + `dsh-entrypoint`.
 - `candy/dsh-tui/` — the TUI candy + `package.json` (pins
   `@deepseek-harness-tui/dsh-tui` `0.13.0`).
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
-- `CHANGELOG/` — per-CalVer history.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
