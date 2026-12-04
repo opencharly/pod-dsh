@@ -10,7 +10,7 @@ commit below, after the fork's own `prepare`/`prepack` build ran (so the packed
 `lib/` is the built artifact, not source).
 
 `@perrylink/dsh-github` and `dsh-workspace-enhancement` were dropped from this
-profile on 2026-10-09 (see `CHANGELOG/`); their tarballs, rows and hashes are
+profile on 2026-10-09 (see this repo's `git log`); their tarballs, rows and hashes are
 gone with them.
 
 ## Per-tarball provenance
