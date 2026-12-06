@@ -55,7 +55,7 @@ dsh-web:
             web UI answers on 127.0.0.1:3080.
         require:
             - dsh
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
+            - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
         package:
             # socat: the loopback->eth0 forwarder.
             # libatomic: pnpm's managed package-manager runtime is a prebuilt
@@ -75,8 +75,9 @@ dsh-web:
         # 127.0.0.1:3080; a wildcard + loopback pair cannot share one port on
         # Linux). The deploy auto-allocates the host port; ${HOST_PORT:3081}
         # resolves it in checks.
-        port:
-            - 3081
+        provide:
+            endpoint:
+                port-3081: {port: 3081}
         volume:
             - name: dsh
               path: "~/.dsh"
