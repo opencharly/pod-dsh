@@ -1,13 +1,5 @@
-defaults:
-    platform:
-        - linux/amd64
-    tag: auto
-    registry: ghcr.io/opencharly
-    build:
-        - rpm
-    merge:
-        auto: false
-        max_mb: 128
+default:
+    image_registry: ghcr.io/opencharly
 import:
     # The canonical fedora builder chain, flat-imported so the npm builder
     # carries the RPM Fusion repos (codec-devel packages: ffmpeg-devel /
@@ -52,6 +44,13 @@ dsh-skill:
 dsh-app:
     candy:
         base: quay.io/fedora/fedora:43
+        platform:
+            - linux/amd64
+        build:
+            - rpm
+        merge:
+            auto: false
+            max_mb: 128
         description: |-
             The deepseek-harness box: a minimal Fedora base composing the nodejs and
             local dsh-web candies. The npm builder installs @deepseek-ai/dsh
@@ -238,7 +237,6 @@ check-dsh-pod:
               command:
                 command: ${CHARLY_BIN} dsh status --box check-dsh-pod
                 in_container: false
-
 # =============================================================================
 # dsh-tui-app + check-dsh-tui-pod — the R10 bed for the dsh-TUI terminal UI.
 #
@@ -257,6 +255,13 @@ check-dsh-pod:
 dsh-tui-app:
     candy:
         base: quay.io/fedora/fedora:43
+        platform:
+            - linux/amd64
+        build:
+            - rpm
+        merge:
+            auto: false
+            max_mb: 128
         description: |-
             The dsh-TUI box: a minimal Fedora base composing the nodejs layer, the
             check-keepalive holder, and the local dsh-tui candy (which composes the
@@ -456,7 +461,6 @@ check-dsh-tui-pod:
                     TARGET=check-dsh-tui-pod
                     ${CHARLY_BIN} cp "$TARGET" "$DIR/.env" :/home/user/.dsh/.env
                     ${CHARLY_BIN} cmd "$TARGET" 'H=/home/user; export PATH="$H/.npm-global/bin:$PATH"; export DSH_HOME="$H/.dsh"; dsh headless "Compute 6153 plus 5. Answer with only the numeral."'
-
 dsh-tui-skill:
     skill:
         name: dsh-tui
