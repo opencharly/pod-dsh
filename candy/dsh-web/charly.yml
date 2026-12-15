@@ -104,9 +104,8 @@ dsh-web:
               dest: profiles/web
         service:
             - name: dsh
-              exec: "%(ENV_HOME)s/.local/bin/dsh-entrypoint"
+              exec: "sh -c 'cd %(ENV_HOME)s && exec %(ENV_HOME)s/.local/bin/dsh-entrypoint'"
               restart: always
-              working_directory: "%(ENV_HOME)s"
               enable: true
               scope: system
         plan:
